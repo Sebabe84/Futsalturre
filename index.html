@@ -1,0 +1,126 @@
+<!doctype html><html lang=sv><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Örebro Syrianska IF U16 · Futsalcupen</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f3f5f8;color:#162338;font:15px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:28px 18px}header{background:#10243e;color:white;position:relative;overflow:hidden;padding:32px;border-radius:22px;margin-bottom:20px}svg{position:absolute;right:4%;top:-21%;height:150%;transform:rotate(-15deg);color:#72dfc9;opacity:.5}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.05em;line-height:1;margin:14px 0;position:relative}small{font-weight:750;color:#97f2ca;letter-spacing:2px}h2{font-size:21px;margin:0 0 16px;letter-spacing:-.03em}section,.card{background:white;border:1px solid #dfe5ec;border-radius:18px;padding:24px}#setup,.grid,.teams{display:grid;grid-template-columns:1fr 1fr;gap:18px}.teams{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:18px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}label{font-weight:600;font-size:14px}input,textarea,button{font:inherit;border:1px solid #d5dee6;border-radius:10px;padding:11px;width:100%;margin-top:6px;color:inherit}input,textarea{background:#f8fafc;font-size:16px}textarea{resize:vertical;height:230px}button{cursor:pointer;background:#e6edf7;width:auto;font-weight:650;border:0}button:hover{filter:brightness(.93)}.go{background:#12634e;color:white;width:100%;padding:15px;margin-top:18px}p,summary{color:#546478;font-size:14px}summary{cursor:pointer}b{color:#10604e;background:#def7ec;border-radius:20px;padding:4px 11px;font-size:13px}section{margin-bottom:18px}.game{display:grid;grid-template-columns:65px 1fr 52px 10px 52px 1fr;align-items:center;gap:8px;border-top:1px solid #e6eaf0;padding:10px 0;font-weight:600}.game input{text-align:center;padding:8px 0;margin:0;appearance:textfield}.game input::-webkit-inner-spin-button{appearance:none}.game span{text-align:right}.done{background:#effbf5}table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:9px 3px;border-bottom:1px solid #eee}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:bold;color:#12634e}.card{border-top:5px solid var(--c);line-height:1.75;overflow-wrap:anywhere}.card strong{display:block;margin-bottom:6px}footer{text-align:center;color:#637284;font-size:13px;padding:16px}#err{color:#ac3424}
+@media(max-width:720px){#setup{grid-template-columns:1fr}section,header,.card{padding:16px}main{padding:12px}svg{opacity:.17}.game{grid-template-columns:44px 1fr 36px 6px 36px 1fr;gap:4px;font-size:13px}.teams{grid-template-columns:1fr 1fr;gap:8px}.grid{gap:10px}}
+@media print{button,footer,svg,#setup,details{display:none}header{color:black;padding:0}section,.game,.card,tr{break-inside:avoid}#matches{break-inside:auto}.teams{grid-template-columns:repeat(4,1fr)}}
+header{background:linear-gradient(115deg,#760f21,#bf182b);display:flex;align-items:center;gap:22px;border-bottom:5px solid #ffc72d}header svg{opacity:.16;color:white}header small{color:#ffe28b;letter-spacing:1px}header h1{margin:8px 0 0}.crest{position:relative;flex:none;width:108px;aspect-ratio:1;border:3px solid #ffcc32;border-radius:50%;display:grid;place-items:center;color:#ffdb58;background:#981527;font-size:26px;font-weight:900}.crest img{position:absolute;width:100%;height:100%;object-fit:contain}.go,.selected{background:#a41328;color:white}.player{display:block;width:100%;text-align:left;background:transparent;padding:7px 3px;margin:0;font-weight:500;overflow-wrap:anywhere;border-radius:6px}.player:hover{background:#fff1dc}.player.selected{background:#ffe5a0;color:#6b2500;font-weight:700}.move{width:100%;font-size:13px;background:#ffe5a0}.card{padding:16px}.card.target{outline:2px dashed #b81732}.card strong{display:flex;justify-content:space-between}.card b{background:#f3f5f8;color:#35465a}#help{margin:6px 0 14px}#rosterTitle{margin:0}@media(max-width:650px){header{gap:12px}.crest{width:65px;font-size:17px}header h1{font-size:28px}header small{font-size:10px}.card{padding:10px}}@media print{.player{display:block;color:black;padding:1px;background:none!important}.move,#help,#undo,#cancel{display:none}header{background:white;color:black}header small{color:#981527}}
+</style><main><header><svg viewBox="0 0 300 180" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="296" height="176" rx="8"/><path d="M150 2V178M2 40a50 50 0 0 1 0 100M298 40a50 50 0 0 0 0 100"/><circle cx="150" cy="90" r="32"/><circle cx="150" cy="90" r="3" fill="currentColor"/></svg><div class=crest><span id=initials>ÖSIF</span><img hidden id=badge alt="Örebro Syrianska IF" referrerpolicy=no-referrer></div><div><small>ÖREBRO SYRIANSKA IF · U16</small><h1>Futsalcupen</h1>Internturnering</div></header>
+<section id=blocked role=alert style="border:2px solid #a41328"><strong>Om detta meddelande ligger kvar kan filvisaren inte starta programmet.</strong><p>Öppna filen i en webbläsare som tillåter JavaScript innan du skriver in spelarna. I en förhandsvisning kan knapparna vara avstängda.</p></section><div id="setup"><section><div class=row><h2>Spelare</h2><b id=count></b></div><label for=names>Ett namn per rad eller separera med komma</label><textarea readonly id=names placeholder="Alex&#10;Kim&#10;Sam"></textarea><div class=row><button type=button id=demo>Prova med 20 spelare</button><button type=button id=clearList>Rensa lista</button></div></section>
+<section><h2>Halltid · 2 timmar</h2><div class=grid>
+<label>Antal lag<input id=n type=number min=2 max=32 required value=4></label><label>Starttid<input id=start type=time required value="10:00"></label><label>Matchtid (min)<input id=duration type=number min=1 max=180 required value=9></label><label>Minsta paus (min)<input id=gap type=number min=0 max=180 required value=2></label></div>
+<p id=info></p><button disabled type=button id=create class=go>Lotta lag och skapa schema →</button><div id=err role=alert></div></section></div>
+<div id=out hidden><section><div class=row><h2 id=title></h2><div><button id=edit>Ändra upplägg</button> <button onclick="window.print()">Skriv ut / PDF</button></div></div><p id=stats></p></section><div class=row><h2 id=rosterTitle>Lagindelning</h2><div><button hidden id=cancel>Avbryt</button> <button hidden id=undo>Ångra ändring</button></div></div><p id=help aria-live=polite></p><div class=teams id=teams></div><section id=matches><div class=row><h2>Grundspel</h2><b id=progress></b></div><div id=games></div></section><section><h2>Grundspelstabell</h2><table><thead><tr><th>Lag</th><th>M</th><th>V</th><th>O</th><th>F</th><th>Mål</th><th>+/−</th><th>P</th></tr></thead><tbody id=stand></tbody></table><p>Vinst ger 3 poäng och oavgjort ger 1. Vid lika poäng avgör målskillnad och sedan gjorda mål.</p></section><section style="border-top:5px solid #12634e"><div class=row><h2>Final</h2><b id=ft></b></div><div id=final></div><strong id=winner></strong></section></div><footer id=foot>Sparas automatiskt i den här webbläsaren.</footer></main>
+<script>
+const $=id=>document.getElementById(id),fields=['names','n','start','duration','gap'],val=id=>+$(id).value,players=()=>$('names').value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)
+let cup=null
+function save(){try{localStorage.setItem('futsal120',JSON.stringify([fields.map(k=>$(k).value),cup]))}catch(ignored){$('foot').textContent='Lagring är avstängd. Skriv ut innan du stänger sidan.'}}
+function clock(m){return [Math.floor(m/60)%24,m%60].map(x=>String(x).padStart(2,'0')).join(':')+(m>=1440?' +'+Math.floor(m/1440)+'d':'')}
+function round(n){let a=Array.from({length:n},(_,i)=>i),g=[];if(n%2)a.push(-1)
+for(let r=1;r<a.length;r++){let q=[];for(let i=0;i<a.length/2;i++){let p=[a[i],a[a.length-1-i]];if(!p.includes(-1))q.push(p)}
+let j=q.findIndex(p=>!g.length||p.every(x=>!g[g.length-1].slice(0,2).includes(x)));if(j>0)q.unshift(...q.splice(j,1));q.forEach(p=>g.push([...p,'','']));a.splice(1,0,a.pop())}return g}
+function schedule(n,d,g){
+let unit=n%2?n:n/2,m=Math.floor((120-d)/(d+g)/unit)*unit
+if(m<1)return null
+let all=round(n),games=[]
+while(games.length+all.length<=m)games.push(...all.map(p=>p.slice()))
+if(n%2){
+for(let step=1;games.length<m;step++){
+let q=Array.from({length:n},(_,i)=>[i,(i+step)%n,'',''])
+while(q.length){let j=q.findIndex(p=>!games.length||p.slice(0,2).every(x=>!games[games.length-1].slice(0,2).includes(x)));games.push(...q.splice(Math.max(0,j),1))}
+}
+}else games.push(...all.slice(0,m-games.length))
+return games}
+function minutes(){let v=$('start').value;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(v))return NaN;return Number(v.slice(0,2))*60+Number(v.slice(3))}
+function valid(){return ['n','duration','gap'].every(k=>{let v=val(k);return $(k).value!==''&&Number.isInteger(v)&&v>=Number($(k).min)&&v<=Number($(k).max)})&&Number.isFinite(minutes())}
+function update(){let n=val('n'),l=players().length,d=val('duration'),t=minutes()
+$('count').textContent=l+' spelare';$('err').textContent=''
+let a=valid()?schedule(n,d,val('gap')):null
+$('info').textContent=a?a.length+' grundspelsmatcher · '+(2*a.length/n)+' per lag · Final '+clock(t+120-d)+'–'+clock(t+120)+'. Övrig tid fördelas mellan matcherna.':'Kontrollera inställningarna. Korta matcherna eller pauserna om grundspel och final inte ryms på två timmar.'
+$('create').disabled=false;save();return a}
+$('setup').oninput=update
+function replaceList(s){if(!$('names').value||confirm('Ersätta spelarlistan?')){$('names').value=s;update()}}
+$('demo').onclick=()=>replaceList('Alex Kim Sam Robin Max Charlie Sara Leo Ebba Hugo Ella Omar Alva Erik Liv Ali Nora Filip Maja Theo'.split(' ').join('\n'))
+$('clearList').onclick=()=>replaceList('')
+$('create').onclick=()=>{
+let previous=cup
+try{
+let games=update()
+if(!games)return $('err').textContent='Kontrollera starttid, antal lag, matchtid och paus. Alla lag behöver hinna spela före finalen.'
+let p=players(),n=val('n')
+if(p.length<n)return $('err').textContent='Lägg till minst en spelare per lag eller minska antalet lag.'
+if(cup&&!confirm('Ny lottning ersätter tidigare lag och resultat. Fortsätta?'))return
+for(let i=p.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+historyTeams=[];cup={teams:Array.from({length:n},(_,i)=>p.filter((_,k)=>k%n===i)),games:games,start:minutes(),d:val('duration'),gap:val('gap')};show();save();window.scrollTo(0,0)}catch(error){cup=previous;$('setup').style.display='grid';$('out').hidden=!cup;$('err').textContent='Schemat kunde inte visas. Spelarlistan finns kvar. '+error.message;save()}}
+$('edit').onclick=()=>{$('setup').hidden=false;$('setup').style.display='grid';window.scrollTo(0,0)}
+const badge=$('badge'),logoURL='https://cdn.gothiacup.se/emblems/a24a1c3f-64c3-48a3-9883-3584b9ee3bb7-500x500.png'
+badge.onload=()=>{badge.hidden=false;$('initials').hidden=true}
+badge.onerror=()=>{badge.hidden=true;$('initials').hidden=false}
+let cached=''
+try{cached=localStorage.getItem('osifLogo')||''}catch(ignored){}
+badge.src=cached||logoURL
+if(!cached&&typeof fetch==='function')fetch(logoURL,{referrerPolicy:'no-referrer'}).then(r=>r.blob()).then(blob=>{if(blob.type!=='image/png')return;let reader=new FileReader();reader.onload=()=>{try{localStorage.setItem('osifLogo',reader.result)}catch(ignored){}};reader.readAsDataURL(blob)}).catch(()=>{})
+let selected=null,historyTeams=[]
+function changeTeam(to,index){
+if(!selected)return
+let [from,j]=selected,t=cup.teams
+if(from===to||index===undefined&&t[from].length===1)return
+historyTeams.push(t.map(p=>p.slice()))
+if(index===undefined)t[to].push(t[from].splice(j,1)[0])
+else [t[to][index],t[from][j]]=[t[from][j],t[to][index]]
+selected=null;save();renderTeams()}
+$('undo').onclick=()=>{if(historyTeams.length){cup.teams=historyTeams.pop();selected=null;save();renderTeams()}}
+$('cancel').onclick=()=>{selected=null;renderTeams()}
+function renderTeams(){
+let t=cup.teams,root=$('teams');root.textContent=''
+$('undo').hidden=!historyTeams.length;$('cancel').hidden=!selected
+$('help').textContent=selected?t[selected[0]][selected[1]]+' är vald. Tryck på en spelare i ett annat lag för att byta plats.'+(t[selected[0]].length>1?' Du kan också välja ”Flytta hit”.':' Ett lag får inte bli tomt.'):'Tryck på ett namn för att flytta eller byta spelare. På dator kan du även dra ett namn till ett annat lag.'
+t.forEach((p,i)=>{
+let card=document.createElement('div');card.className='card';card.style.setProperty('--c','hsl('+((i*97+164)%360)+' 60% 48%)')
+card.innerHTML='<strong>Lag '+(i+1)+' <b>'+p.length+' st</b></strong>'
+p.forEach((x,j)=>{
+let btn=document.createElement('button'),active=selected&&selected[0]===i&&selected[1]===j
+btn.className='player'+(active?' selected':'');btn.textContent=x;btn.draggable=true
+btn.onclick=()=>{if(selected&&selected[0]!==i)return changeTeam(i,j);selected=active?null:[i,j];renderTeams()}
+btn.ondragstart=e=>{selected=[i,j];e.dataTransfer.setData('text/plain',i+','+j);e.dataTransfer.effectAllowed='move'}
+btn.ondragend=()=>{selected=null;renderTeams()}
+card.append(btn)})
+card.ondragover=e=>{if(selected&&selected[0]!==i&&t[selected[0]].length>1){e.preventDefault();card.classList.add('target')}}
+card.ondragleave=()=>card.classList.remove('target')
+card.ondrop=e=>{e.preventDefault();changeTeam(i)}
+if(selected&&selected[0]!==i&&t[selected[0]].length>1){let move=document.createElement('button');move.className='move';move.textContent='Flytta hit';move.onclick=()=>changeTeam(i);card.append(move)}
+root.append(card)})}
+function show(){if(!cup)return;$('setup').style.display='none';$('out').hidden=false
+let {teams,games,start,d,gap}=cup
+$('title').textContent=teams.length+' lag · '+games.length+' matcher'
+let m=games.length,at=i=>Math.floor(i*(120-d)/m)
+$('stats').textContent=clock(start)+' – '+clock(start+120)+' · '+(2*m/teams.length)+' matcher per lag + final · '+d+' min per match · Paus '+(at(1)-d)+(at(m)%m?'–'+(at(1)-d+1):'')+' min'
+$('ft').textContent=clock(start+120-d)+' – '+clock(start+120)
+selected=null;renderTeams()
+$('games').innerHTML=games.map(([a,b,x,y],i)=>'<div class=game><time>'+clock(start+at(i))+'</time><span>Lag '+(a+1)+'</span>'+score(i,a,x)+'–'+score(i,b,y)+'<div>Lag '+(b+1)+'</div></div>').join('')
+Array.from($('games').querySelectorAll('input')).forEach((el,k)=>el.oninput=()=>{el.value=el.value.replace(/\D/g,'');if(games[k>>1][2+k%2]!==el.value){cup.result=null;cup.pick=null}games[k>>1][2+k%2]=el.value;rank();save()});rank()}
+function score(i,a,x){return '<input inputmode=numeric maxlength=2 placeholder="·" aria-label="Match '+(i+1)+' mål lag '+(a+1)+'" value="'+x+'">'}
+function rank(){let rows=cup.teams.map((_,i)=>['Lag '+(i+1),0,0,0,0,0,0,0,0]),done=0
+cup.games.forEach(([a,b,x,y],i)=>{let ok=x!==''&&y!=='';$('games').children[i].classList.toggle('done',ok);if(!ok)return;done++
+for(let [r,f,t] of [[rows[a],+x,+y],[rows[b],+y,+x]]){r[1]++;r[f>t?2:f===t?3:4]++;r[5]+=f;r[6]+=t;r[7]+=f-t;r[8]+=f>t?3:f===t?1:0}})
+$('progress').textContent=done+' av '+cup.games.length+' spelade'
+rows.sort((a,b)=>b[8]-a[8]||b[7]-a[7]||b[5]-a[5]);finals(rows,done);$('stand').innerHTML=rows.map(r=>{r.splice(5,2,r[5]+'–'+r[6]);return '<tr><td>'+r.join('</td><td>')+'</td></tr>'}).join('')}
+function finals(rows,done){
+let box=$('final');$('winner').textContent=''
+if(done<cup.games.length){box.innerHTML='<p>Tabellens etta och tvåa möts här när grundspelet är klart.</p>';return}
+let equal=(a,b)=>[8,7,5].every(i=>a[i]===b[i]),fixed=rows.filter(r=>r===rows[0]&&!equal(r,rows[1])).map(r=>r[0]),pool=rows.filter(r=>equal(r,rows[1])).map(r=>r[0])
+let pair=rows.slice(0,2).map(r=>r[0]);box.innerHTML=''
+if(pool.length+fixed.length>2){
+box.innerHTML='<p>Lika även efter målskillnad och gjorda mål. Lotta de återstående finalplatserna bland de jämna lagen.</p><button id=draw>Lotta finalplatser</button>'
+$('draw').onclick=()=>{let p=fixed.slice();while(p.length<2)p.push(...pool.splice(Math.floor(Math.random()*pool.length),1));cup.pick=p;save();rank()}
+if(!cup.pick)return
+$('draw').remove();box.textContent='Finalplatserna är lottade.';pair=cup.pick}
+let s=cup.result||(cup.result=['',''])
+box.insertAdjacentHTML('beforeend','<div class=game><b>Final</b><span>'+pair[0]+'</span><input aria-label="Finalmål för '+pair[0]+'" inputmode=numeric maxlength=2 value="'+s[0]+'">–<input aria-label="Finalmål för '+pair[1]+'" inputmode=numeric maxlength=2 value="'+s[1]+'"><div>'+pair[1]+'</div></div>')
+function winner(){$('winner').textContent=s.includes('')?'':+s[0]===+s[1]?'Oavgjort – ange slutresultat inklusive straffar.':'🏆 Vinnare · '+pair[+s[0]>+s[1]?0:1]}
+box.querySelectorAll('input').forEach((el,i)=>el.oninput=()=>{s[i]=el.value=el.value.replace(/\D/g,'');winner();save()});winner()}
+try{let [v,c]=JSON.parse(localStorage.getItem('futsal120'));fields.forEach((k,i)=>$(k).value=v[i]);cup=c}catch(ignored){}
+update()
+$('names').readOnly=false
+$('blocked').hidden=true
+try{show()}catch(error){$('setup').style.display='grid';$('out').hidden=true;$('err').textContent='Det sparade schemat kunde inte visas. Spelarlistan finns kvar.'}
+</script>

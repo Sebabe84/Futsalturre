@@ -262,6 +262,57 @@ footer { color:var(--muted); padding:15px 0; font-size:12px; }
   .game button,.game time { font-size:10px; }
   .teams { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Tablet: use the full iPad viewport while keeping real touch targets.
+   Portrait remains easy to scan; landscape gives matches and table their
+   own columns without forcing wide tables to shrink illegibly. */
+#competitionGrid,.competition-grid { min-width:0; }
+#competitionGrid > *, .competition-grid > * { min-width:0; }
+#tableSection { overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+#tableSection table { min-width:0; }
+#tableSection td:first-child { overflow-wrap:anywhere; }
+@media (min-width:721px) and (max-width:1366px) {
+  main { max-width:1250px; padding:22px max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left)); }
+  header { padding:24px 20px; margin-bottom:18px; }
+  section { padding:17px; }
+  .row { gap:10px; }
+  #setup { gap:16px; }
+  #setup .grid { gap:12px; }
+  input,textarea,select { min-height:48px; }
+  button,.button,.file-button,#importCup { min-height:48px; }
+  .cupnav a,.cupnav a:nth-child(2) { min-height:49px; padding:11px 12px; font-size:14px; }
+  .teams { gap:11px; }
+  .player { min-height:46px; }
+  .team-identity input[type=color],.team-color { width:48px; height:48px; flex-basis:48px; }
+  .game,.game.live,.game.done { min-height:70px; padding:9px 9px; }
+  .game button { min-height:48px; }
+  .match-inner { max-width:860px; padding:18px 22px calc(33px + env(safe-area-inset-bottom)); }
+  .match-top button { min-height:48px; }
+  .match-panel { padding:19px; }
+  .scoreboard { padding:25px 22px 19px; }
+  .match-actions button { min-height:62px; font-size:19px; }
+  .event-row button { min-height:44px; }
+}
+@media (min-width:721px) and (max-width:959px) {
+  .teams { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  #setup { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #competitionGrid,.competition-grid { display:block; }
+  .game,.game.live,.game.done { grid-template-columns:60px minmax(0,1fr) 85px minmax(0,1fr) 91px; }
+}
+@media (min-width:960px) and (orientation:landscape), (min-width:1101px) {
+  #competitionGrid,.competition-grid { display:grid; grid-template-columns:minmax(0,1.58fr) minmax(340px,1fr); gap:15px; align-items:start; }
+  #competitionGrid > section, .competition-grid > section { margin-bottom:16px; }
+  #competitionGrid #matches .game,.competition-grid #matches .game {
+    grid-template-columns:44px minmax(0,1fr) 69px minmax(0,1fr) 80px; gap:5px; padding:8px 6px; min-height:65px;
+  }
+  #competitionGrid #matches .game strong,.competition-grid #matches .game strong { font-size:18px; }
+  #competitionGrid #matches .game time,.competition-grid #matches .game time { font-size:11px; }
+  #competitionGrid #matches .game button,.competition-grid #matches .game button { font-size:12px; padding-inline:4px; min-height:47px; }
+  #competitionGrid #tableSection,.competition-grid #tableSection { padding:15px; }
+  #competitionGrid #tableSection th,#competitionGrid #tableSection td,.competition-grid #tableSection th,.competition-grid #tableSection td { padding-inline:3px; }
+  #competitionGrid #tableSection th:first-child,#competitionGrid #tableSection td:first-child,.competition-grid #tableSection th:first-child,.competition-grid #tableSection td:first-child { padding-left:5px; }
+}
+
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
   button,.cupnav a { transition:none; }
@@ -277,4 +328,6 @@ footer { color:var(--muted); padding:15px 0; font-size:12px; }
   main { padding:0!important; max-width:none; }
   #out section { break-inside:avoid; }
   #out #matches { break-inside:auto; }
+  #competitionGrid,.competition-grid { display:block!important; }
+  #tableSection { overflow:visible; }
 }

@@ -331,3 +331,21 @@ footer { color:var(--muted); padding:15px 0; font-size:12px; }
   #competitionGrid,.competition-grid { display:block!important; }
   #tableSection { overflow:visible; }
 }
+
+/* Match-first light-footprint dashboard and accessible team editing. */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#historyPanel{padding-block:12px}
+#historyPanel h2{margin:0}
+#historyDetails summary{padding:9px 0 2px;color:var(--muted);font-weight:650;cursor:pointer}
+#historyDetails[open] summary{margin-bottom:5px}
+#historyList button.history-item{width:100%;margin:0;justify-content:space-between;text-align:left;color:var(--ink);opacity:1}
+.history-item>span:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;flex:1}
+.history-item strong{font-size:15px;overflow-wrap:anywhere}
+.history-item small{font-size:12px;letter-spacing:0;font-weight:450;color:var(--muted)}
+.history-item>span:last-child{font-size:12px;color:var(--muted);flex:none}
+.history-item.selected{border-color:var(--accent);background:#20352c;opacity:1}
+.team-identity b{flex:none;white-space:nowrap}
+#historyMessage:empty{display:none}
+@media(min-width:721px){#historyPanel{padding:12px 18px}}
+@media(max-width:720px){#historyPanel{padding:10px 12px}}
+@media print{.sr-only{display:none!important}}

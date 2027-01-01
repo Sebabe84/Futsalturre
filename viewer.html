@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111a24">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data:;connect-src 'self' https://0.peerjs.com wss://0.peerjs.com;object-src 'none';base-uri 'none';form-action 'none';">
+  <title>Fotbollsturnering · Publikvy</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="share.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body class="cup-viewer">
+  <header class="viewer-header">
+    <div class="viewer-brand"><span aria-hidden="true">⚽</span> MATCHCENTRAL <span class="viewer-readonly">PUBLIK</span></div>
+    <h1 id="title">Fotbollsturnering</h1>
+    <p id="status" role="status" class="viewer-status loading">Läser resultat…</p>
+    <div class="viewer-header-bottom"><span id="updated"></span><button id="retry" hidden>Försök igen</button></div>
+  </header>
+  <main class="viewer-main">
+    <section class="viewer-section" id="featured-section" hidden>
+      <h2 id="featured-title">Nästa match</h2>
+      <div id="featured"></div>
+    </section>
+    <section class="viewer-section" aria-labelledby="matches-title">
+      <div class="section-title"><h2 id="matches-title">Matcher</h2><span id="fixture-count"></span></div>
+      <p id="partial" hidden class="viewer-empty">Den här länken innehåller ett urval av matcherna.</p>
+      <div id="matches"><p class="viewer-empty">Inga resultat mottagna ännu.</p></div>
+    </section>
+    <section class="viewer-section" aria-labelledby="table-title">
+      <h2 id="table-title">Tabell</h2>
+      <p id="table-empty" class="viewer-empty">Ingen tabell mottagen ännu.</p>
+      <div id="table-wrap" class="table-wrap" hidden>
+        <table class="viewer-table"><thead><tr><th scope="col">#</th><th scope="col">Lag</th><th scope="col" title="Matcher">M</th><th scope="col" title="Vinster">V</th><th scope="col" title="Oavgjort">O</th><th scope="col" title="Förluster">F</th><th scope="col" title="Målskillnad">+/−</th><th scope="col" title="Poäng">P</th></tr></thead><tbody id="table-body"></tbody></table>
+      </div>
+    </section>
+    <footer class="viewer-footer">Skrivskyddad publikvy. Resultaten kommer från arrangörens app. Inga spelaruppgifter delas.</footer>
+  </main>
+  <noscript>Publikvyn kräver JavaScript.</noscript>
+</body>
+</html>

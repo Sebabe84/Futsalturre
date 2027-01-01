@@ -349,3 +349,6 @@ footer { color:var(--muted); padding:15px 0; font-size:12px; }
 @media(min-width:721px){#historyPanel{padding:12px 18px}}
 @media(max-width:720px){#historyPanel{padding:10px 12px}}
 @media print{.sr-only{display:none!important}}
+
+.toolbar{max-width:100%;min-width:0}
+@media(max-width:720px){#out>section:first-child .toolbar{width:100%;gap:6px;flex-wrap:wrap}#out>section:first-child .toolbar button{min-width:0;flex:1 1 98px;white-space:normal;padding-inline:8px}}

@@ -187,13 +187,14 @@
     const explain=element("p","Live fungerar medan arrangörens app är öppen. Om nätverket blockerar direktanslutningen går det att dela en ögonblicksbild i stället.","cup-share-muted");
     const snapshot=element("button","Kopiera ögonblicksbild (ej live)","cup-share-secondary");snapshot.type="button";
     snapshot.onclick=()=>{try{copy(snapshotLink(getCurrent()),snapshot,"Kopiera ögonblicksbild (ej live)");}catch(_){setStatus("Ögonblicksbilden kunde inte skapas.");}};
+    const openSnapshot=element("button","Öppna ögonblicksbild (ej live)","cup-share-secondary");openSnapshot.type="button";openSnapshot.onclick=()=>{try{W.open(snapshotLink(getCurrent()),"_blank","noopener,noreferrer");}catch(_){setStatus("Ögonblicksbilden kunde inte skapas.");}};
     const manual=element("textarea");manual.readOnly=true;manual.hidden=true;manual.setAttribute("aria-label","Länk för manuell kopiering");
     const previousFocus=D.activeElement;
     // Closing this panel does not stop live publication; explicit Stoppa live-delning does.
     function dismissPanel(){D.removeEventListener("keydown",key);overlay.remove();dialog=null;try{previousFocus.focus();}catch(_){}}
     function key(e){if(e.key==="Escape"){e.preventDefault();e.stopPropagation();dismissPanel();}}
     dismiss.onclick=dismissPanel;start.onclick=begin;
-    panel.append(dismiss,heading,privacy,status,start,live,stop,explain,snapshot,manual);overlay.append(panel);D.body.append(overlay);
+    panel.append(dismiss,heading,privacy,status,start,live,stop,explain,snapshot,openSnapshot,manual);overlay.append(panel);D.body.append(overlay);
     dialog={overlay,panel,privacy,status,start,stop,live,link,count,qrBox,manual};
     D.addEventListener("keydown",key);refreshPanel();dismiss.focus();
   }

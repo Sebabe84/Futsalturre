@@ -9,7 +9,19 @@ header{background:linear-gradient(115deg,#10243e,#114e59);display:flex;align-ite
 body{background:#edf0f5;color:var(--ink)}main{max-width:1180px;padding:24px 20px}header{border-radius:26px;padding:33px 28px;background:linear-gradient(125deg,#10243e,#104653 70%,#08775e)}header h1{font-weight:850}section,.card{border-color:var(--line);box-shadow:0 6px 24px #17212f08;border-radius:20px}h2{font-weight:800}button{background:#edf0f5;border-radius:12px;padding:12px 15px;min-height:44px}button.primary,.go{background:var(--accent);color:#fff}button.secondary{color:var(--accent);background:#e2f5ef}button:disabled{opacity:.5;cursor:default}input,textarea,select{width:100%;font:inherit;color:inherit;padding:12px;border:1px solid #d5dee6;border-radius:10px;background:#f8fafc;margin-top:6px;font-size:16px}#keepers{height:92px}.grid{gap:12px}.game{grid-template-columns:64px minmax(0,1fr) 76px minmax(0,1fr) 112px;text-align:center;padding:11px 6px;gap:8px}.game span{text-align:right}.game .rightteam{text-align:left}.game strong{font-variant-numeric:tabular-nums;font-size:20px;letter-spacing:-.04em}.game time{font-weight:600;color:var(--muted);font-size:13px}.game button{margin:0;padding:9px 10px;font-size:13px;white-space:nowrap}.game.live{background:#fff3dc}.game.done{background:#f1faf6}.table-wrap{overflow:auto}#matchScreen{position:fixed;inset:0;overflow:auto;z-index:20;background:#f0f2f6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overscroll-behavior:contain}#matchScreen[hidden]{display:none}body.match-open{overflow:hidden}.match-inner{max-width:850px;margin:auto;padding:16px 18px 36px}.match-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}.match-top button{margin:0}.match-top .eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--accent)}.scoreboard{background:linear-gradient(135deg,#192434,#334356);color:#fff;padding:22px;border-radius:24px;text-align:center;box-shadow:0 14px 35px #19243426}.scoreboard .timer{font-size:clamp(44px,11vw,86px);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.06em;line-height:1}.clock-label{font-size:11px;color:#c6d1de;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}.live-score{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px;margin:17px 0}.live-score strong{font-size:clamp(32px,8vw,60px);letter-spacing:-.06em;white-space:nowrap}.live-score span{font-size:clamp(15px,4vw,25px);font-weight:800}.scoreboard .clock-button{background:#fff;color:#152233;margin:5px}.match-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.match-actions button{display:block;width:100%;margin:0;padding:20px 10px;font-size:20px;background:var(--accent);color:white}.match-actions button:nth-child(2){background:#243d61}.match-panel{margin-bottom:12px;background:white;padding:18px;border-radius:18px;border:1px solid var(--line)}.match-panel h2{margin-bottom:8px}.goal-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.goal-form .full{grid-column:1/-1}.event-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}.event-row p{margin:2px 0}.event-row button{font-size:12px;padding:7px;min-height:36px;margin:0}.score-fix{display:flex;gap:10px;align-items:flex-end}.score-fix label{flex:1}.score-fix button{flex:none}.notice{font-size:13px;color:#64748b;margin:8px 0}.statuspill{display:inline-block;font-size:11px;background:#e6f4ea;color:#14663f;padding:4px 8px;border-radius:20px;font-weight:800}.statuspill.warn{background:#fff0d6;color:#87590c}.result-footer{display:flex;gap:10px;flex-wrap:wrap}.result-footer button{flex:1}#topplayers td:nth-child(1),#gkstand td:nth-child(1){text-align:left}.empty{padding:18px;text-align:center;background:#f6f7fa;border-radius:12px;color:var(--muted)}[hidden]{display:none!important}
 @media(max-width:720px){main{padding:10px}header{padding:20px 14px;border-radius:19px}.game{grid-template-columns:43px minmax(0,1fr) 53px minmax(0,1fr) 76px;padding:10px 0;gap:5px}.game strong{font-size:18px}.game button{font-size:11px;padding:8px 5px}.match-inner{padding:14px 12px 32px}.scoreboard{padding:17px}.match-actions button{font-size:18px}.match-panel{padding:14px}.goal-form{gap:8px}section{padding:16px}.score-fix{flex-wrap:wrap}.score-fix button{width:100%}}
 @media print{#matchScreen{display:none!important}.game{grid-template-columns:65px 1fr 70px 1fr}.game button{display:none}}
-.cupnav{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.cupnav a{font-size:13px;font-weight:750;text-decoration:none;background:#f0f2f6;color:#29364b;padding:10px 12px;border-radius:12px;white-space:nowrap}.cupnav a:nth-child(2){background:#08775e;color:#fff}.cupnav a:hover{filter:brightness(.94)}.cupnav a:focus-visible,button:focus-visible{outline:3px solid #28bca0;outline-offset:2px}.game.done{border-left:3px solid #2c966c}.game.live{border-left:3px solid #dca922}.game:not(.done):not(.live){border-left:3px solid transparent}.game time{padding-left:2px}html{scroll-behavior:smooth}#rosterTitle,#matches,#tableSection,#finalSection,#playerSection{scroll-margin:15px}</style><link rel="stylesheet" href="live-style.css?v=3.1"><main><header><svg viewBox="0 0 300 180" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="296" height="176" rx="8"/><path d="M150 2V178M2 40a50 50 0 0 1 0 100M298 40a50 50 0 0 0 0 100"/><circle cx="150" cy="90" r="32"/><circle cx="150" cy="90" r="3" fill="currentColor"/></svg><div class=crest aria-hidden="true">⚽</div><div><small>DIN CUP · DINA REGLER</small><h1>Fotbollsturnering</h1>Lotta lag, spela matcher och följ resultaten.</div></header>
+.cupnav{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}.cupnav a{font-size:13px;font-weight:750;text-decoration:none;background:#f0f2f6;color:#29364b;padding:10px 12px;border-radius:12px;white-space:nowrap}.cupnav a:nth-child(2){background:#08775e;color:#fff}.cupnav a:hover{filter:brightness(.94)}.cupnav a:focus-visible,button:focus-visible{outline:3px solid #28bca0;outline-offset:2px}.game.done{border-left:3px solid #2c966c}.game.live{border-left:3px solid #dca922}.game:not(.done):not(.live){border-left:3px solid transparent}.game time{padding-left:2px}html{scroll-behavior:smooth}#rosterTitle,#matches,#tableSection,#finalSection,#playerSection{scroll-margin:15px}</style><style>
+#teams .player{display:flex;align-items:center;justify-content:space-between;gap:4px;user-select:none;-webkit-user-select:none;min-height:44px}
+#teams .player .player-name{min-width:0;overflow-wrap:anywhere;flex:1}
+#teams .drag-grip{touch-action:none;cursor:grab;flex:none;display:grid;place-items:center;align-self:stretch;width:32px;min-height:34px;color:var(--muted);font-size:20px;line-height:1;border-radius:6px}
+#teams .player.drag-source{opacity:.42}
+#teams .roster-dropzone{margin-top:5px;border:1px dashed #516172;border-radius:8px;padding:8px 4px;color:var(--muted);font-size:11px;text-align:center;min-height:31px}
+#teams .card.drag-target .roster-dropzone{border-color:var(--accent);color:var(--accent)}
+#teams .card.drag-target{outline:2px solid var(--accent);outline-offset:3px}
+#teams .player.drag-swap{outline:2px solid var(--accent);background:#293d2d;color:var(--accent)}
+.roster-drag-ghost{position:fixed;z-index:1000;pointer-events:none;max-width:min(280px,80vw);padding:10px 14px;border:1px solid #9bea58;border-radius:12px;background:#23382d;color:#e8fcd9;font-weight:750;box-shadow:0 10px 30px #0008;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translate(-50%,-115%)}
+@media (pointer:fine){#teams .player{cursor:grab}}
+@media print{#teams .drag-grip,#teams .roster-dropzone{display:none!important}}
+</style><link rel="stylesheet" href="live-style.css?v=3.1"><main><header><svg viewBox="0 0 300 180" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="296" height="176" rx="8"/><path d="M150 2V178M2 40a50 50 0 0 1 0 100M298 40a50 50 0 0 0 0 100"/><circle cx="150" cy="90" r="32"/><circle cx="150" cy="90" r="3" fill="currentColor"/></svg><div class=crest aria-hidden="true">⚽</div><div><small>DIN CUP · DINA REGLER</small><h1>Fotbollsturnering</h1>Lotta lag, spela matcher och följ resultaten.</div></header>
 <section id="historyPanel"><div class="row"><h2>Mina turneringar</h2><button id="newCup" class="primary">＋ Ny turnering</button></div><details id="historyDetails" open><summary>Historik och säkerhetskopior</summary><div id="historyList" class="history-list"></div><div class="toolbar"><button id="exportCup">Spara säkerhetskopia</button><button id="importCup">Öppna säkerhetskopia</button><input id="importFile" hidden type="file" accept=".json,application/json"></div><p class="notice">Historiken sparas i den här webbläsaren. Säkerhetskopiera om du vill flytta till en annan enhet.</p></details><div id="historyMessage" role="status" class="notice"></div></section>
 <section id=blocked role=alert style="border:2px solid #08775e"><strong>Om detta meddelande ligger kvar kan filvisaren inte starta programmet.</strong><p>Öppna filen i en webbläsare som tillåter JavaScript innan du skriver in spelarna. I en förhandsvisning kan knapparna vara avstängda.</p></section><div id="setup"><section><div class=row><h2>Spelare</h2><b id=count></b></div><label for=names>Ett namn per rad eller separera med komma</label><textarea readonly id=names placeholder="Alex&#10;Kim&#10;Sam"></textarea><div class=row><button type=button id=demo>Prova med 20 spelare</button><button type=button id=clearList>Rensa lista</button></div></section>
 <section><h2>Turneringsupplägg</h2><label>Turneringens namn<input id=cupname maxlength=80 placeholder="T.ex. Sommarcupen" value="Fotbollsturnering"></label><div class=grid>
@@ -55,6 +67,55 @@ for(let i=p.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p
 historyTeams=[];cup={keepers,meta:{},teams:Array.from({length:n},(_,i)=>p.filter((_,k)=>k%n===i)),games:plan.games,groupTimes:plan.groupTimes,knockoutPlan:plan.knockout,playoffs:{},start:minutes(),d:val('duration'),gap:val('gap'),total:val('hall'),format:$('format').value,keeperRule:$('keeperRule').value,name:$('cupname').value,config:fieldValues(),createdAt:Date.now(),id:newId()};show();save();window.scrollTo(0,0)}catch(error){cup=previous;$('setup').style.display='grid';$('out').hidden=!cup;$('err').textContent='Schemat kunde inte visas. Spelarlistan finns kvar. '+error.message;save()}}
 $('edit').onclick=()=>{$('setup').hidden=false;$('setup').style.display='grid';window.scrollTo(0,0)}
 let selected=null,historyTeams=[]
+let rosterDrag=null,ignoreRosterClickUntil=0;
+function rosterDropAt(x,y,from,j){
+ const el=document.elementFromPoint(x,y),card=el?.closest('#teams .card[data-team]');if(!card)return null;
+ const to=Number(card.dataset.team);if(to===from)return null;
+ const player=el.closest('.player[data-player]');
+ if(player&&card.contains(player)){return {card,player,to,index:Number(player.dataset.player)}}
+ if(cup.teams[from].length<=1)return null;
+ return {card,to}
+}
+function clearRosterTargets(){document.querySelectorAll('#teams .drag-target,#teams .drag-swap').forEach(el=>el.classList.remove('drag-target','drag-swap'))}
+function updateRosterDrag(){
+ const d=rosterDrag;if(!d?.dragging)return;
+ clearRosterTargets();const target=rosterDropAt(d.x,d.y,d.from,d.j);
+ if(target){target.card.classList.add('drag-target');target.player?.classList.add('drag-swap')}
+ d.ghost.style.left=d.x+'px';d.ghost.style.top=d.y+'px';
+}
+function scrollRosterDrag(){
+ const d=rosterDrag;if(!d?.dragging)return;
+ const edge=65,y=d.y,h=window.innerHeight;
+ let speed=y<edge?-Math.ceil((edge-y)/5):y>h-edge?Math.ceil((y-h+edge)/5):0;
+ if(speed){window.scrollBy({top:speed,behavior:'instant'});updateRosterDrag()}
+ d.raf=requestAnimationFrame(scrollRosterDrag)
+}
+function beginRosterDrag(e,btn,from,j){
+ if(!e.isPrimary||e.button!==0||rosterDrag)return;
+ if(e.pointerType!=='mouse'&&!e.target.closest('.drag-grip'))return;
+ rosterDrag={id:e.pointerId,btn,from,j,cup,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,dragging:false};
+ try{btn.setPointerCapture(e.pointerId)}catch{}
+}
+function moveRosterDrag(e){
+ const d=rosterDrag;if(!d||e.pointerId!==d.id)return;
+ d.x=e.clientX;d.y=e.clientY;
+ if(!d.dragging){
+  if(Math.hypot(d.x-d.startX,d.y-d.startY)<6)return;
+  d.dragging=true;d.btn.classList.add('drag-source');d.ghost=document.createElement('div');d.ghost.className='roster-drag-ghost';d.ghost.setAttribute('aria-hidden','true');d.ghost.textContent=d.cup.teams[d.from][d.j];document.body.append(d.ghost);d.raf=requestAnimationFrame(scrollRosterDrag)
+ }
+ if(e.cancelable)e.preventDefault();updateRosterDrag()
+}
+function finishRosterDrag(e,cancel=false){
+ const d=rosterDrag;if(!d||e.pointerId!==d.id)return;
+ const target=!cancel&&d.dragging&&d.cup===cup?rosterDropAt(e.clientX,e.clientY,d.from,d.j):null;
+ rosterDrag=null;cancelAnimationFrame(d.raf||0);d.ghost?.remove();d.btn.classList.remove('drag-source');clearRosterTargets();
+ try{if(d.btn.hasPointerCapture(d.id))d.btn.releasePointerCapture(d.id)}catch{}
+ if(d.dragging){ignoreRosterClickUntil=performance.now()+350;if(e.cancelable)e.preventDefault();if(target){selected=[d.from,d.j];changeTeam(target.to,target.index)}}
+}
+document.addEventListener('pointermove',moveRosterDrag,{passive:false});
+document.addEventListener('pointerup',e=>finishRosterDrag(e));
+document.addEventListener('pointercancel',e=>finishRosterDrag(e,true));
+
 function changeTeam(to,index){
 if(!selected)return
 let [from,j]=selected,t=cup.teams
@@ -68,23 +129,23 @@ $('cancel').onclick=()=>{selected=null;renderTeams()}
 function renderTeams(){
 let t=cup.teams,root=$('teams');root.textContent=''
 $('undo').hidden=!historyTeams.length;$('cancel').hidden=!selected
-$('help').textContent=selected?t[selected[0]][selected[1]]+' är vald. Tryck på en spelare i ett annat lag för att byta plats.'+(t[selected[0]].length>1?' Du kan också välja ”Flytta hit”.':' Ett lag får inte bli tomt.'):'Tryck på ett namn för att flytta eller byta spelare. På dator kan du även dra ett namn till ett annat lag.'
+$('help').textContent=selected?t[selected[0]][selected[1]]+' är vald. Tryck på en spelare i ett annat lag för att byta plats.'+(t[selected[0]].length>1?' Du kan också välja ”Flytta hit”.':' Ett lag får inte bli tomt.'):'Tryck på ett namn för att flytta eller byta spelare. Dra i handtaget för att flytta till ett annat lag, eller släpp på en spelare för att byta plats.'
 t.forEach((p,i)=>{
-let card=document.createElement('div');card.className='card';card.style.setProperty('--c',teamColor(i))
+let card=document.createElement('div');card.className='card';card.dataset.team=i;card.style.setProperty('--c',teamColor(i))
 card.innerHTML='<div class="team-identity"><label class="sr-only" for="team-name-'+i+'">Lagnamn '+(i+1)+'</label><input id="team-name-'+i+'" aria-label="Lagnamn '+(i+1)+'" class="team-name" maxlength="40" value="'+esc(teamName(i))+'"><input class="team-color" type="color" aria-label="Färg för '+esc(teamName(i))+'" value="'+teamColor(i)+'"><b>'+p.length+' st</b></div>';
 let nameInput=card.querySelector('.team-name'),colorInput=card.querySelector('.team-color');
 nameInput.onchange=()=>{let n=nameInput.value.trim();if(!n||cup.teams.some((_,j)=>j!==i&&teamName(j).toLowerCase()===n.toLowerCase())){nameInput.value=teamName(i);nameInput.setCustomValidity('Välj ett unikt lagnamn.');nameInput.reportValidity();return}nameInput.setCustomValidity('');cup.teamNames[i]=n;rank();save();};nameInput.oninput=()=>nameInput.setCustomValidity('');
 colorInput.oninput=()=>{cup.teamColors[i]=colorInput.value;card.style.setProperty('--c',teamColor(i));rank();save()};
 p.forEach((x,j)=>{
 let btn=document.createElement('button'),active=selected&&selected[0]===i&&selected[1]===j
-btn.className='player'+(active?' selected':'');btn.textContent=x;btn.draggable=true
-btn.onclick=()=>{if(selected&&selected[0]!==i)return changeTeam(i,j);selected=active?null:[i,j];renderTeams()}
-btn.ondragstart=e=>{selected=[i,j];e.dataTransfer.setData('text/plain',i+','+j);e.dataTransfer.effectAllowed='move'}
-btn.ondragend=()=>{selected=null;renderTeams()}
+btn.className='player'+(active?' selected':'');btn.dataset.player=j;btn.setAttribute('aria-label',x);btn.setAttribute('aria-pressed',String(!!active))
+let name=document.createElement('span');name.className='player-name';name.textContent=x;
+let grip=document.createElement('span');grip.className='drag-grip';grip.textContent='⠿';grip.setAttribute('aria-hidden','true');grip.title='Dra till ett annat lag';btn.append(name,grip);
+btn.onclick=()=>{if(performance.now()<ignoreRosterClickUntil)return;if(selected&&selected[0]!==i)return changeTeam(i,j);selected=active?null:[i,j];renderTeams()}
+btn.onpointerdown=e=>beginRosterDrag(e,btn,i,j);
+btn.onlostpointercapture=e=>finishRosterDrag(e,true);
 card.append(btn)})
-card.ondragover=e=>{if(selected&&selected[0]!==i&&t[selected[0]].length>1){e.preventDefault();card.classList.add('target')}}
-card.ondragleave=()=>card.classList.remove('target')
-card.ondrop=e=>{e.preventDefault();changeTeam(i)}
+let dropzone=document.createElement('div');dropzone.className='roster-dropzone';dropzone.textContent='Släpp här för att flytta';card.append(dropzone);
 if(selected&&selected[0]!==i&&t[selected[0]].length>1){let move=document.createElement('button');move.className='move';move.textContent='Flytta hit';move.onclick=()=>changeTeam(i);card.append(move)}
 root.append(card)})}
 

@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#111a24">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data:;connect-src 'self' https://0.peerjs.com wss://0.peerjs.com;object-src 'none';base-uri 'none';form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data:;connect-src 'self' https://0.peerjs.com wss://0.peerjs.com;frame-src https://www.youtube-nocookie.com;object-src 'none';base-uri 'none';form-action 'none';">
   <title>Fotbollsturnering · Publikvy</title>
-  <link rel="stylesheet" href="viewer.css">
-  <script defer src="share.js"></script>
-  <script defer src="viewer.js"></script>
+  <link rel="stylesheet" href="viewer.css?v=3.2">
+  <script defer src="share.js?v=3.2"></script>
+  <script defer src="viewer.js?v=3.2"></script>
 </head>
 <body class="cup-viewer">
   <header class="viewer-header">
@@ -38,6 +38,7 @@
     </section>
     <footer class="viewer-footer">Skrivskyddad publikvy. Resultaten kommer från arrangörens app. Inga spelaruppgifter delas.</footer>
   </main>
+  <dialog id="videoDialog" class="viewer-video-dialog" aria-label="Matchfilm"><div class="viewer-video-top"><strong id="videoTitle"></strong><button id="closeVideo" type="button">Stäng ✕</button></div><div id="videoFrame"></div><a id="openVideoExternal" target="_blank" rel="noopener noreferrer">Öppna på YouTube ↗</a></dialog>
   <noscript>Publikvyn kräver JavaScript.</noscript>
 </body>
 </html>

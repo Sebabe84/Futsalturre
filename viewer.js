@@ -9,6 +9,22 @@
   function colour(node,c){node.style.setProperty("--team",c);}
   function formatTime(seconds){if(seconds===null)return "";return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");}
   function team(name,color){let box=mk("span",null,"viewer-team"),dot=mk("span",null,"team-dot");colour(dot,color);dot.setAttribute("aria-hidden","true");box.append(dot,mk("span",name));return box;}
+  let playingUrl="";
+  function closeVideo(){
+    el("videoFrame").replaceChildren();playingUrl="";
+    if(el("videoDialog").open)el("videoDialog").close();
+  }
+  el("closeVideo").onclick=closeVideo;
+  el("videoDialog").addEventListener("close",()=>{el("videoFrame").replaceChildren();playingUrl=""});
+  function openVideo(m){
+    const id=CupShare.youtubeId(m.videoUrl);if(!id)return;
+    const dialog=el("videoDialog");if(dialog.open)closeVideo();
+    el("videoTitle").textContent=m.home+" – "+m.away;
+    el("openVideoExternal").href=m.videoUrl;
+    const frame=mk("iframe");frame.title="Matchfilm från YouTube";frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");frame.setAttribute("allow","accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");frame.allowFullscreen=true;
+    frame.src="https://www.youtube-nocookie.com/embed/"+id;
+    el("videoFrame").replaceChildren(frame);playingUrl=m.videoUrl;dialog.showModal();
+  }
   function match(m,featured=false){
     let box=mk("article",null,"viewer-fixture"+(featured?" featured":""));
     let top=mk("div",null,"fixture-meta");
@@ -22,10 +38,19 @@
     if((m.status==="live"||m.status==="paused")&&m.remainingSeconds!==null){
       box.append(mk("div",formatTime(m.remainingSeconds)+" kvar","fixture-clock"));
     }
+    if(m.videoUrl){
+      const label=m.videoKind==="replay"?"▶ Se inspelning":"▶ Se livesändning", host=new URL(m.videoUrl).hostname;
+      if(CupShare.youtubeId(m.videoUrl)){
+        const button=mk("button",label,"viewer-video-link");button.type="button";button.onclick=()=>openVideo(m);box.append(button);
+      }else{
+        const link=mk("a",label+" ↗ · "+host,"viewer-video-link");link.href=m.videoUrl;link.target="_blank";link.rel="noopener noreferrer";box.append(link);
+      }
+    }
     return box;
   }
   function render(input){
     latest=CupShare.clean(input);
+    if(playingUrl&&!latest.matches.some(m=>m.videoUrl===playingUrl))closeVideo();
     el("title").textContent=latest.title;
     D.title=latest.title+" · Publikvy";
     el("featured").replaceChildren();el("matches").replaceChildren();el("table-body").replaceChildren();

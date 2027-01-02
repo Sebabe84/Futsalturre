@@ -8,6 +8,23 @@
   const colour=(v)=>/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v||"")?v:"#36d1a2";
   const states={live:"live",running:"live",playing:"live",paused:"paused",paus:"paused",done:"done",finished:"done",played:"done",completed:"done",scheduled:"scheduled",upcoming:"scheduled",pending:"scheduled"};
   const state=v=>typeof v==="string"&&Object.prototype.hasOwnProperty.call(states,v)?states[v]:"scheduled";
+  // Only an explicit viewer click loads an external media service.
+  function videoLink(raw){
+    if(typeof raw!=="string")return "";raw=raw.trim();
+    if(!raw||raw.length>1000||/[\s<>"'\u0000-\u001f]/.test(raw))return "";
+    try{const u=new URL(raw);if(u.protocol!=="https:"||!u.hostname||u.username||u.password||u.href.length>1000)return "";return u.href}catch(_){return ""}
+  }
+  function youtubeId(raw){
+    const link=videoLink(raw);if(!link)return "";
+    const u=new URL(link),host=u.hostname.toLowerCase(),path=u.pathname.split("/").filter(Boolean);
+    let id="";
+    if(host==="youtu.be")id=path[0];
+    else if(["youtube.com","www.youtube.com","m.youtube.com","youtube-nocookie.com","www.youtube-nocookie.com"].includes(host)){
+      if(path[0]==="watch")id=u.searchParams.get("v");
+      else if(["live","embed","shorts"].includes(path[0]))id=path[1];
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(id||"")?id:""
+  }
   function clean(input) {
     const s=input&&typeof input==="object"?input:{};
     const matches=(Array.isArray(s.matches)?s.matches:[]).slice(0,MAX_MATCHES).map(m=>{
@@ -16,7 +33,7 @@
       return {label:cut(m.label,50),home:cut(m.home,80)||"–",away:cut(m.away,80)||"–",
         homeColor:colour(m.homeColor),awayColor:colour(m.awayColor),
         scoreHome:played?num(m.scoreHome,999):null,scoreAway:played?num(m.scoreAway,999):null,
-        status,time:cut(m.time,30),remainingSeconds:num(m.remainingSeconds,10800)};
+        status,time:cut(m.time,30),remainingSeconds:num(m.remainingSeconds,10800),videoUrl:videoLink(m.videoUrl),videoKind:m.videoKind==='replay'?'replay':'live'};
     });
     const standings=(Array.isArray(s.standings)?s.standings:[]).slice(0,MAX_TEAMS).map(r=>{
       r=r&&typeof r==="object"?r:{};
@@ -70,7 +87,7 @@
   function refreshPanel(){
     if(!dialog)return;
     dialog.status.textContent=lastStatus;
-    dialog.privacy.textContent="Lagnamn, resultat, tabell och matchtider delas. Inga spelar- eller målvaktsnamn. Alla som får länken kan se resultat.";
+    dialog.privacy.textContent="Lagnamn, resultat, tabell, matchtider och tillagda videolänkar delas. Inga spelar- eller målvaktsnamn. Alla som får länken kan se resultat.";
     dialog.start.hidden=Boolean(session);dialog.stop.hidden=!session;
     dialog.link.value=liveLink;dialog.live.hidden=!liveLink;
     dialog.count.textContent=countViewers()+" anslutna (max "+MAX_VIEWERS+")";
@@ -199,5 +216,5 @@
     D.addEventListener("keydown",key);refreshPanel();dismiss.focus();
   }
   W.addEventListener("pagehide",()=>{if(session)teardown();});
-  W.CupShare={open,update:()=>push(),close:()=>teardown(),active:()=>Boolean(session),clean,snapshotLink,decodeSnapshot,loadPeer};
+  W.CupShare={open,update:()=>push(),close:()=>teardown(),active:()=>Boolean(session),clean,snapshotLink,decodeSnapshot,loadPeer,videoLink,youtubeId};
 })();
